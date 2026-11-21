@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Chaîne des Quiz</title>
+<meta name="description" content="Quiz et jeux pour apprendre la blockchain et bien plus : mine des blocs et grimpe dans le classement de la communauté.">
+<meta name="theme-color" content="#b9770e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="La Chaîne des Quiz">
+<meta property="og:description" content="Apprends, joue, mine des blocs et grimpe dans le classement de la communauté.">
+<style>
+:root{--bg:#eef1f0;--surface:#fbfcfc;--ink:#14201e;--muted:#5a6866;--line:#cdd6d4;--accent:#b9770e;--accent-ink:#fff;
+  --good:#1f7a4d;--good-bg:#e1f2e8;--bad:#b3362c;--bad-bg:#f8e3e0;
+  --display:"Segoe UI",Roboto,system-ui,sans-serif;--body:system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;--mono:ui-monospace,"Roboto Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1716;--surface:#172221;--ink:#e4ecea;--muted:#93a3a0;--line:#2b3b39;--accent:#e2a23b;--accent-ink:#1a1206;
+  --good:#5fcf94;--good-bg:#16382a;--bad:#f08178;--bad-bg:#3d1c19;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:960px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 56px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.2rem;margin:0}
+.lede{color:var(--muted);margin:8px 0 0;max-width:62ch}
+.rule{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-top:12px}
+button{font:inherit;cursor:pointer;border-radius:8px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;padding:10px 16px;font-weight:700;text-decoration:none;display:inline-block}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);padding:9px 14px;text-decoration:none;display:inline-block}
+.sm{padding:6px 11px;font-size:.88rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.theme{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:22px}
+.theme-h{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.theme-h .ic{font-size:1.8rem}
+.theme-h p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.prog{margin-left:auto;font-family:var(--mono);font-size:.75rem;padding:4px 10px;border-radius:99px;border:1px solid var(--good);color:var(--good);background:var(--good-bg)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.game{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.game:hover{border-color:var(--accent)}
+.game b{font-size:1.05rem}.game span{color:var(--muted);font-size:.9rem}
+.game em{font-style:normal;color:var(--accent);font-weight:700;margin-top:auto}
+.soon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.soon{border:1px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted)}
+.top{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px}
+.top ol{margin:8px 0 0;padding-left:22px}.top li{margin:2px 0}
+.form{display:flex;flex-direction:column;gap:12px;margin-top:20px;max-width:420px}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.form input,.sel{font:inherit;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.sel{width:100%;margin:8px 0}
+.msg{color:var(--bad);font-weight:600;min-height:1.2em}
+.ok{color:var(--good)}
+.small{font-size:.8rem;color:var(--muted);max-width:65ch}
+.note{background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;margin-top:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+.board{list-style:none;padding:0;margin:16px 0;display:flex;flex-direction:column;gap:8px}
+.board li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.board li.me{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.board .rk{font-family:var(--mono);font-weight:700;font-size:1.1rem;text-align:center}
+.board .pn small{display:block;color:var(--muted);font-size:.78rem}
+.board .pv{font-family:var(--mono);font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.board .pv small{color:var(--muted);font-size:.7rem;margin-left:3px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
+.badge{display:flex;gap:10px;align-items:center;border:1px dashed var(--line);border-radius:10px;padding:10px;opacity:.45;filter:grayscale(1)}
+.badge.on{opacity:1;filter:none;border-style:solid;border-color:var(--accent);background:var(--surface)}
+.badge span{font-size:1.8rem}.badge small{display:block;color:var(--muted);font-size:.78rem}
+.danger{color:var(--bad);border-color:var(--bad)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;max-width:90vw;z-index:99}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><p class="rule">Chargement…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="commun.js"></script>
+<script>
+const {sb, esc} = window.CDQ;
+const app = document.getElementById("app");
+const fmt = n => String(Math.round(n*2)/2).replace(".",",");
+let ME = null;
+
+const errMsg = e => { const m = (e && (e.message || e.error_description || e.msg)) || String(e || "");
+  if(/fetch|network|Failed/i.test(m)) return "Pas de connexion internet. Réessaie dans un instant.";
+  if(/rate limit|too many/i.test(m)) return "Trop de demandes d'un coup. Patiente quelques minutes puis réessaie.";
+  if(/duplicate|unique/i.test(m)) return "Ce pseudo est déjà pris, choisis-en un autre.";
+  if(/check constraint|profiles_pseudo/i.test(m)) return "Pseudo invalide : 3 à 20 caractères, lettres, chiffres, _ - . uniquement.";
+  if(/expired|invalid.*token|otp/i.test(m)) return "Code incorrect ou expiré. Redemande un code.";
+  return m; };
+function toast(t){ const d=document.createElement("div"); d.className="toast"; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),4000); }
+
+// ---------- Navigation par #ancre ----------
+function route(){
+  const h = location.hash.slice(1), [view, q] = h.split("?");
+  const params = new URLSearchParams(q || "");
+  window.scrollTo(0,0);
+  if(view === "connexion") return login(null, "", params.get("retour"));
+  if(view === "classement") return board(params.get("onglet") || "general", params.get("bloc"));
+  if(view === "compte") return account();
+  return home();
+}
+addEventListener("hashchange", route);
+
+// ---------- Accueil ----------
+async function home(){
+  CDQ.menu("accueil");
+  let themes = [], games = [], sum = {}, top = [];
+  try{
+    const r = await Promise.all([
+      sb.from("themes").select("*").order("ord"),
+      sb.from("games").select("*").order("ord"),
+      sb.from("leaderboard_week").select("*").order("total",{ascending:false}).limit(5)]);
+    themes = r[0].data || []; games = r[1].data || []; top = r[2].data || [];
+    if(ME && ME.pseudo){ const {data} = await sb.rpc("my_summary"); (data||[]).forEach(s => sum[s.theme_id] = s); }
+  }catch(e){}
+  if(!themes.length){ themes = [{id:"blockchain",title:"Blockchain et actifs numériques",icon:"⛓",status:"live",descr:""}];
+    games = [{theme_id:"blockchain",title:"Quiz à niveaux",icon:"⛓",descr:"8 blocs : un cours, puis un test",url:"https://tokenforgefan.github.io/quiz-blockchain/"},
+             {theme_id:"blockchain",title:"Arcade-Blockchain",icon:"🎮",descr:"Simulateurs, Vrai ou Faux, Paires",url:"https://tokenforgefan.github.io/Arcade-blockchain/"}]; }
+  const live = themes.filter(t => t.status === "live"), soon = themes.filter(t => t.status !== "live");
+  let h = `<h1>La Chaîne des Quiz</h1>
+  <p class="lede">Apprends, joue, mine des blocs et grimpe dans le classement de la communauté. Les cours sont ouverts à tous ; connecte-toi avec ton e-mail pour enregistrer tes scores.</p>
+  ${ME && ME.pseudo ? "" : `<p class="note">👉 <a href="#connexion">Connecte-toi avec ton e-mail</a> pour passer les tests et entrer dans le classement. Pas de mot de passe : tu reçois un code.</p>`}`;
+  live.forEach(t => { const s = sum[t.id];
+    h += `<section class="theme"><div class="theme-h"><span class="ic">${esc(t.icon||"")}</span><div><h2>${esc(t.title)}</h2><p>${esc(t.descr||"")}</p></div>
+      ${s ? `<span class="prog">${s.blocs_mines}/${s.blocs_total} blocs minés${s.arcade_sessions ? ` · ${s.arcade_sessions} session${s.arcade_sessions>1?"s":""} Arcade` : ""}</span>` : ""}</div>
+      <div class="games">${games.filter(g => g.theme_id === t.id).map(g =>
+        `<a class="game" href="${esc(g.url)}"><b>${esc(g.icon||"")} ${esc(g.title)}</b><span>${esc(g.descr||"")}</span><em>Jouer →</em></a>`).join("")}</div></section>`; });
+  if(soon.length) h += `<div class="soon-grid">${soon.map(t => `<div class="soon"><b>${esc(t.icon||"")} ${esc(t.title)}</b><br><span class="small">${esc(t.descr||"Bientôt")}</span></div>`).join("")}</div>`;
+  h += `<div class="top"><b>🏆 Top de la semaine</b>${top.length
+    ? `<ol>${top.map(r => `<li>${esc(r.pseudo)} · ${fmt(+r.total)} pts</li>`).join("")}</ol>`
+    : `<p class="small" style="margin:6px 0 0">Personne cette semaine pour l'instant. Sois le premier !</p>`}
+    <p style="margin:8px 0 0"><a href="#classement">Voir tout le classement →</a></p></div>
+  <p class="small" style="margin-top:28px">Sur tablette : menu du navigateur → « Ajouter à l'écran d'accueil ». Contenu pédagogique, aucun conseil en investissement.</p>`;
+  app.innerHTML = h;
+}
+
+// ---------- Connexion par code e-mail ----------
+function login(email, info, retour){
+  CDQ.menu("compte");
+  if(ME && ME.pseudo && !email){ return retour ? (location.href = retour) : account(); }
+  app.innerHTML = `<h1>Se connecter</h1>
+  <p class="lede">Entre ton e-mail : tu reçois un code à 6 chiffres. Pas de mot de passe. Ton e-mail n'est jamais affiché : seul ton pseudo apparaît dans le classement.</p>
+  ${email ? `<form id="f2" class="form"><label>Code reçu à <b>${esc(email)}</b><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" required></label>
+    <button class="btn">Valider</button><button type="button" class="ghost" id="back">Changer d'e-mail</button></form>
+    <p class="small">Pas reçu ? Regarde dans les spams, ou attends une minute.</p>`
+  : `<form id="f1" class="form"><label>Adresse e-mail<input id="mail" type="email" autocomplete="email" required placeholder="toi@exemple.fr"></label>
+    <button class="btn">Recevoir mon code</button></form>`}
+  <p class="msg" id="msg">${esc(info||"")}</p>
+  <p class="small">En créant un compte, tu acceptes que ton e-mail soit conservé pour te connecter, et que ton pseudo et tes scores soient affichés dans le classement. Aucun autre usage, aucune revente. Tu peux supprimer ton compte et toutes tes données à tout moment depuis « Mon compte ».</p>`;
+  const msg = document.getElementById("msg");
+  const f1 = document.getElementById("f1");
+  if(f1) f1.onsubmit = async e => { e.preventDefault(); const m = document.getElementById("mail").value.trim(); msg.textContent = "Envoi…";
+    const {error} = await sb.auth.signInWithOtp({email:m, options:{emailRedirectTo: CDQ.HUB}});
+    if(error){ msg.textContent = errMsg(error); } else { login(m, "", retour); document.getElementById("msg").className = "msg ok"; document.getElementById("msg").textContent = "Code envoyé. Il arrive en général en moins d'une minute."; } };
+  const f2 = document.getElementById("f2");
+  if(f2){ document.getElementById("code").focus();
+    document.getElementById("back").onclick = () => login(null, "", retour);
+    f2.onsubmit = async e => { e.preventDefault(); msg.className = "msg"; msg.textContent = "Vérification…";
+      const {error} = await sb.auth.verifyOtp({email, token:document.getElementById("code").value.trim(), type:"email"});
+      if(error) return msg.textContent = errMsg(error);
+      ME = await CDQ.me(true);
+      if(!ME.pseudo) return pickPseudo(retour);
+      if(retour) location.href = retour; else { location.hash = ""; route(); } }; }
+}
+function pickPseudo(retour){
+  app.innerHTML = `<h1>Choisis ton pseudo</h1><p class="lede">C'est le nom qui apparaîtra dans le classement. 3 à 20 caractères : lettres, chiffres, _ - .</p>
+  <form id="fp" class="form"><label>Pseudo<input id="ps" maxlength="20" pattern="[A-Za-z0-9_\-\.]{3,20}" required></label><button class="btn">Valider</button></form><p class="msg" id="msg"></p>`;
+  document.getElementById("ps").focus();
+  document.getElementById("fp").onsubmit = async e => { e.preventDefault(); const p = document.getElementById("ps").value.trim();
+    const {error} = await sb.from("profiles").insert({id:ME.id, pseudo:p});
+    if(error) return document.getElementById("msg").textContent = errMsg(error);
+    ME = await CDQ.me(true); toast("Bienvenue " + p + " !");
+    if(retour) location.href = retour; else { location.hash = ""; route(); } };
+}
+
+// ---------- Classement ----------
+const LEVEL_NAMES = {};
+async function board(tab, lvl){
+  CDQ.menu("classement");
+  app.innerHTML = `<p class="rule">Chargement du classement…</p>`;
+  if(!Object.keys(LEVEL_NAMES).length){ try{ const {data} = await sb.from("levels").select("id,ord,title").order("ord"); (data||[]).forEach(l => LEVEL_NAMES[l.id] = l); }catch(e){} }
+  const levels = Object.values(LEVEL_NAMES).sort((a,b) => a.ord-b.ord);
+  let rows = [], err = "", unit = "";
+  try{
+    if(tab === "general"){ const {data,error} = await sb.from("leaderboard_general").select("*").order("total",{ascending:false}).order("derniere_partie").limit(100); if(error) throw error;
+      rows = data.map(r => ({p:r.pseudo, v:fmt(+r.total), s:`${r.blocs_mines} bloc${r.blocs_mines>1?"s":""} miné${r.blocs_mines>1?"s":""}`})); unit = `/ ${levels.length*20 || 160}`; }
+    if(tab === "week"){ const {data,error} = await sb.from("leaderboard_week").select("*").order("total",{ascending:false}).limit(100); if(error) throw error;
+      rows = data.map(r => ({p:r.pseudo, v:fmt(+r.total), s:`${r.blocs_joues} bloc${r.blocs_joues>1?"s":""} joué${r.blocs_joues>1?"s":""} cette semaine`})); }
+    if(tab === "level"){ lvl = lvl || (levels[0] && levels[0].id) || "s1"; const {data,error} = await sb.from("leaderboard_level").select("*").eq("level_id", lvl).order("best",{ascending:false}).order("mine_le",{ascending:true,nullsFirst:false}).limit(100); if(error) throw error;
+      rows = data.map(r => ({p:r.pseudo, v:fmt(+r.best), s:r.mine_le ? "miné le " + new Date(r.mine_le).toLocaleDateString("fr-FR") : "pas encore miné"})); unit = "/ 20"; }
+    if(tab === "arcade"){ const {data,error} = await sb.from("leaderboard_arcade").select("*").order("total",{ascending:false}).limit(100); if(error) throw error;
+      rows = data.map(r => ({p:r.pseudo, v:fmt(+r.total), s:`${r.sessions} session${r.sessions>1?"s":""} notée${r.sessions>1?"s":""}`})); unit = "/ 160"; }
+  }catch(e){ err = errMsg(e); }
+  let badges = {}; try{ const {data} = await sb.from("player_badges").select("*").in("pseudo", rows.map(r => r.p)); (data||[]).forEach(b => badges[b.pseudo] = b); }catch(e){}
+  const tabs = [["general","Général"],["week","Semaine"],["level","Par bloc"],["arcade","Arcade"]];
+  let h = `<h1>🏆 Classement</h1><p class="small" style="margin-top:6px">Thème : Blockchain et actifs numériques</p>
+  <div class="tabs">${tabs.map(([k,t]) => `<a class="${k===tab?"btn":"ghost"} sm" href="#classement?onglet=${k}">${t}</a>`).join("")}</div>`;
+  if(tab === "level") h += `<select id="lvl" class="sel">${levels.map(l => `<option value="${l.id}" ${l.id===lvl?"selected":""}>Bloc ${l.ord} · ${esc(l.title)}</option>`).join("")}</select>`;
+  h += `<p class="rule">${{general:"Somme de ton meilleur score sur chaque bloc du quiz.", week:"Remis à zéro chaque lundi à minuit (heure de Paris).", level:"Meilleur score sur ce bloc ; à égalité, le premier à l'avoir miné passe devant.", arcade:"Somme des meilleures notes /20 de chaque session de l'Arcade-Blockchain."}[tab]}</p>`;
+  if(err) h += `<p class="msg">${esc(err)}</p>`;
+  else if(!rows.length) h += `<p class="note">Personne ici pour l'instant. Sois le premier !</p>`;
+  else h += `<ol class="board">${rows.map((r,k) => { const b = badges[r.p] || {};
+      const ic = (b.blocs_total && b.blocs_mines >= b.blocs_total ? "🏅" : "") + (b.parfait ? "💎" : b.sans_faute ? "⭐" : "");
+      return `<li class="${ME && r.p === ME.pseudo ? "me" : ""}"><span class="rk">${k<3 ? ["🥇","🥈","🥉"][k] : k+1}</span><span class="pn"><b>${esc(r.p)}</b> ${ic}<small>${esc(r.s)}</small></span><span class="pv">${r.v}<small>${unit}</small></span></li>`; }).join("")}</ol>
+    <p class="small">🏅 tous les blocs minés · ⭐ un 20/20 · 💎 un bloc miné sans erreur ni question passée</p>`;
+  app.innerHTML = h;
+  const s = document.getElementById("lvl"); if(s) s.onchange = () => location.hash = "classement?onglet=level&bloc=" + s.value;
+}
+
+// ---------- Mon compte ----------
+async function account(confirmDel){
+  CDQ.menu("compte");
+  if(!ME || !ME.pseudo){ location.hash = "connexion"; return; }
+  let b = {}; try{ const {data} = await sb.from("player_badges").select("*").eq("pseudo", ME.pseudo).maybeSingle(); b = data || {}; }catch(e){}
+  const badge = (on, ic, t, d) => `<div class="badge ${on?"on":""}"><span>${ic}</span><div><b>${t}</b><small>${d}</small></div></div>`;
+  app.innerHTML = `<h1>👤 ${esc(ME.pseudo)}</h1><p class="rule">${esc(ME.email)} · visible par toi seul</p>
+  <h2 style="margin-top:24px">Badges</h2><div class="badges">
+    ${badge(b.blocs_mines>0,"⛏","Premier bloc","Miner un bloc")}
+    ${badge(b.blocs_mines>=4,"⛓","Mi-chaîne","Miner 4 blocs")}
+    ${badge(b.blocs_total && b.blocs_mines>=b.blocs_total,"🏅","Chaîne complète","Miner tous les blocs")}
+    ${badge(b.sans_faute,"⭐","Sans-faute","Faire 20/20")}
+    ${badge(b.parfait,"💎","Parfait","Miner un bloc sans erreur ni question passée")}
+    ${badge(b.parties>=25,"🔥","Assidu","Jouer 25 parties")}
+  </div><p class="rule">${b.parties||0} partie${b.parties>1?"s":""} jouée${b.parties>1?"s":""} · ${b.blocs_mines||0}/${b.blocs_total||8} blocs minés</p>
+  <div class="row" style="margin-top:24px"><button class="ghost" id="out">Se déconnecter</button>
+  ${confirmDel ? `<span class="row">Supprimer définitivement ton compte, ton pseudo et tous tes scores ? <button class="ghost danger" id="del2">Oui, tout supprimer</button><button class="ghost" id="no">Annuler</button></span>` : `<button class="ghost danger" id="del">Supprimer mon compte</button>`}</div>
+  <p class="small" style="margin-top:24px">Données conservées : ton e-mail (pour te connecter), ton pseudo et tes scores (affichés dans le classement). Elles servent uniquement au jeu, ne sont ni revendues ni partagées, et sont hébergées en Europe. « Supprimer mon compte » efface tout immédiatement.</p>`;
+  document.getElementById("out").onclick = async () => { await sb.auth.signOut(); ME = null; await CDQ.me(true); location.hash = ""; route(); };
+  const d = document.getElementById("del"); if(d) d.onclick = () => account(true);
+  const no = document.getElementById("no"); if(no) no.onclick = () => account(false);
+  const d2 = document.getElementById("del2"); if(d2) d2.onclick = async () => { const {error} = await sb.rpc("delete_my_account"); if(error) return toast(errMsg(error));
+    await sb.auth.signOut(); ME = null; await CDQ.me(true); toast("Compte supprimé."); location.hash = ""; route(); };
+}
+
+// ---------- Démarrage ----------
+(async () => {
+  if(!sb){ CDQ.menu("accueil"); app.innerHTML = `<p class="msg">Impossible de charger le module de connexion. Vérifie ta connexion internet puis recharge la page.</p>`; return; }
+  ME = await CDQ.me();
+  // Arrivée par le lien de l'e-mail (secours) : la session vient d'être créée
+  sb.auth.onAuthStateChange(async ev => { if(ev === "SIGNED_IN" && (!ME || !ME.pseudo)){ ME = await CDQ.me(true); if(ME && !ME.pseudo) pickPseudo(); } });
+  if(ME && !ME.pseudo) return pickPseudo();
+  route();
+})();
+if("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+</body>
+</html>
