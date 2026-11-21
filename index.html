@@ -5,66 +5,119 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La Chaîne des Quiz</title>
 <meta name="description" content="Quiz et jeux pour apprendre la blockchain et bien plus : mine des blocs et grimpe dans le classement de la communauté.">
-<meta name="theme-color" content="#b9770e">
+<meta name="theme-color" content="#5b3df5">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="img/cerveau.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:title" content="La Chaîne des Quiz">
 <meta property="og:description" content="Apprends, joue, mine des blocs et grimpe dans le classement de la communauté.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--bg:#eef1f0;--surface:#fbfcfc;--ink:#14201e;--muted:#5a6866;--line:#cdd6d4;--accent:#b9770e;--accent-ink:#fff;
-  --good:#1f7a4d;--good-bg:#e1f2e8;--bad:#b3362c;--bad-bg:#f8e3e0;
-  --display:"Segoe UI",Roboto,system-ui,sans-serif;--body:system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;--mono:ui-monospace,"Roboto Mono",Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1716;--surface:#172221;--ink:#e4ecea;--muted:#93a3a0;--line:#2b3b39;--accent:#e2a23b;--accent-ink:#1a1206;
-  --good:#5fcf94;--good-bg:#16382a;--bad:#f08178;--bad-bg:#3d1c19;color-scheme:dark}}
+/* Style « violet & orange » : fonds clairs mauves, cartes très arrondies, ombres douces, illustrations Fluent 3D (MIT). */
+:root{--bg:#f6f4ff;--bg2:#ece7ff;--surface:#ffffff;--ink:#14123b;--muted:#5c5a7a;--line:#e6e1fb;
+  --violet:#5b3df5;--violet-2:#7b61ff;--violet-soft:#efebff;--orange:#ff9214;--orange-2:#ffb547;--orange-soft:#fff3e2;
+  --good:#17a35b;--good-bg:#e3f8ec;--bad:#d4372c;--bad-bg:#fde8e6;--accent:var(--violet);--accent-ink:#fff;
+  --shadow:0 18px 40px -22px rgba(60,40,180,.35),0 2px 6px -2px rgba(60,40,180,.08);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;--mono:ui-monospace,"Roboto Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0d1f;--bg2:#1b1640;--surface:#1a1733;--ink:#ece9ff;--muted:#a7a3c9;--line:#2d2850;
+  --violet:#7c63ff;--violet-2:#9c88ff;--violet-soft:#241e4d;--orange:#ffa53a;--orange-2:#ffc06e;--orange-soft:#3a2a17;
+  --good:#4fd58d;--good-bg:#143425;--bad:#ff7d72;--bad-bg:#3d1c19;--shadow:0 18px 40px -22px rgba(0,0,0,.7);color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:960px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 56px}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:0;text-wrap:balance}
-h2{font-family:var(--display);font-size:1.2rem;margin:0}
-.lede{color:var(--muted);margin:8px 0 0;max-width:62ch}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-tap-highlight-color:transparent}
+a{color:var(--violet)}
+.wrap{max-width:1160px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left,0px)) 56px}
+h1{font-weight:800;font-size:clamp(2.1rem,6vw,4rem);line-height:1.04;letter-spacing:-.035em;margin:14px 0 0;text-wrap:balance}
+h2{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;margin:0}
+.lede{color:var(--muted);margin:14px 0 0;max-width:60ch;font-size:1.08rem;font-weight:500}
 .rule{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-top:12px}
-button{font:inherit;cursor:pointer;border-radius:8px}
-.btn{background:var(--accent);color:var(--accent-ink);border:0;padding:10px 16px;font-weight:700;text-decoration:none;display:inline-block}
-.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);padding:9px 14px;text-decoration:none;display:inline-block}
-.sm{padding:6px 11px;font-size:.88rem}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--violet);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:700;text-decoration:none;box-shadow:0 10px 22px -10px var(--violet);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.or{background:var(--orange);box-shadow:0 10px 22px -10px var(--orange)}
+.ghost{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:600;text-decoration:none}
+.sm{padding:7px 14px;font-size:.9rem}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.theme{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:22px}
-.theme-h{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.theme-h .ic{font-size:1.8rem}
-.theme-h p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
-.prog{margin-left:auto;font-family:var(--mono);font-size:.75rem;padding:4px 10px;border-radius:99px;border:1px solid var(--good);color:var(--good);background:var(--good-bg)}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
-.game{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--bg)}
-.game:hover{border-color:var(--accent)}
-.game b{font-size:1.05rem}.game span{color:var(--muted);font-size:.9rem}
-.game em{font-style:normal;color:var(--accent);font-weight:700;margin-top:auto}
-.soon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
-.soon{border:1px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted)}
-.top{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px}
-.top ol{margin:8px 0 0;padding-left:22px}.top li{margin:2px 0}
-.form{display:flex;flex-direction:column;gap:12px;margin-top:20px;max-width:420px}
-.form label{display:flex;flex-direction:column;gap:6px;font-weight:600}
-.form input,.sel{font:inherit;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}
+/* Bandeau */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:10px;padding:10px 0 26px}
+.hero::before{content:"";position:absolute;inset:-22px -16px 0 42%;background:radial-gradient(60% 80% at 60% 45%,var(--bg2),transparent 70%);z-index:-1;border-radius:0 0 0 220px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--violet-soft);color:var(--violet);font-weight:700;font-size:.92rem;padding:7px 16px 7px 10px;border-radius:999px}
+.tag img{width:22px;height:22px}
+.art{position:relative;height:300px}
+.art .q{position:absolute;left:4%;top:16%;width:118px;height:118px;border-radius:30px;background:linear-gradient(150deg,var(--violet-2),var(--violet));
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:76px;transform:rotate(-9deg);box-shadow:0 22px 40px -18px var(--violet),inset 0 -8px 0 rgba(0,0,0,.12)}
+.art .bulb{position:absolute;left:30%;top:0;width:240px;filter:drop-shadow(0 26px 30px rgba(255,146,20,.35));animation:float 6s ease-in-out infinite}
+.art .tro{position:absolute;right:0;top:34%;width:126px;height:126px;border-radius:30px;background:linear-gradient(150deg,#4d8dff,#2f5ef5);
+  display:grid;place-items:center;transform:rotate(12deg);box-shadow:0 22px 40px -18px #2f5ef5,inset 0 -8px 0 rgba(0,0,0,.12)}
+.art .tro img{width:84px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.art .bulb{animation:none}}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.art{height:190px;order:-1;max-width:420px;width:100%;margin:0 auto}
+  .art .bulb{width:160px;left:34%}.art .q{width:84px;height:84px;font-size:52px;border-radius:22px}.art .tro{width:88px;height:88px;border-radius:22px}.art .tro img{width:58px}}
+.note{display:flex;gap:10px;align-items:center;background:var(--orange-soft);border:1px solid var(--orange-2);border-radius:18px;padding:12px 16px;margin-top:18px;font-weight:600}
+/* Thème */
+.theme{padding:26px;margin-top:6px}
+.theme-h{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.theme-h>img{width:64px;height:64px}
+.theme-h p{margin:2px 0 0;color:var(--muted);font-weight:500}
+.prog{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;padding:9px 16px;border-radius:999px;color:var(--good);background:var(--good-bg)}
+.prog img{width:20px;height:20px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:20px}
+.game{position:relative;overflow:hidden;border-radius:22px;padding:22px 22px 24px;background:var(--violet-soft);color:var(--ink);min-height:200px;display:flex;flex-direction:column}
+.game.arcade{background:var(--orange-soft)}
+.game .gh{display:flex;gap:14px;align-items:flex-start;position:relative;z-index:1}
+.game .gh img{width:52px;height:52px;flex:none}
+.game b{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.game span{color:var(--muted);font-weight:500}
+.game .btn{margin-top:auto;align-self:flex-start;position:relative;z-index:1}
+.game .wm{position:absolute;right:-6px;bottom:-14px;width:170px;opacity:.28;filter:saturate(.8)}
+.game.quiz .wm{opacity:.3}
+.tint,.game .wm.tint{filter:hue-rotate(225deg) saturate(1.5)}
+/* À venir */
+.soon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
+.soon{display:flex;align-items:center;gap:16px;border:2px dashed var(--line);border-radius:22px;padding:20px 22px;background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.soon img{width:46px;height:46px}
+.soon b{font-size:1.12rem;font-weight:800}.soon small{display:block;color:var(--muted);font-weight:500}
+.plus{margin-left:auto;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.5rem;font-weight:600;display:grid;place-items:center;box-shadow:var(--shadow)}
+.plus:hover{border-color:var(--violet);color:var(--violet)}
+/* Top */
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:20px 24px;margin-top:18px}
+.top>img{width:52px;height:52px}
+.top h2{font-size:1.25rem}
+.top ol{list-style:none;margin:4px 0 0;padding:0;display:flex;gap:18px;flex-wrap:wrap;font-weight:700}
+.top ol li{color:var(--ink)}.top ol em{font-style:normal;color:var(--violet)}
+.top .btn,.top .ghost{margin-left:auto}
+.info{display:flex;align-items:center;gap:14px;margin-top:22px;padding:16px 22px;border-radius:22px;background:var(--violet-soft);font-weight:600;font-size:.95rem}
+.info img{width:34px;height:34px}
+/* Formulaires, classement, compte */
+.form{display:flex;flex-direction:column;gap:12px;margin-top:20px;max-width:440px}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.form input,.sel{font:inherit;padding:13px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.form input:focus,.sel:focus{outline:3px solid var(--violet-soft);border-color:var(--violet)}
 .sel{width:100%;margin:8px 0}
-.msg{color:var(--bad);font-weight:600;min-height:1.2em}
+.msg{color:var(--bad);font-weight:700;min-height:1.2em}
 .ok{color:var(--good)}
-.small{font-size:.8rem;color:var(--muted);max-width:65ch}
-.note{background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;margin-top:16px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
-.board{list-style:none;padding:0;margin:16px 0;display:flex;flex-direction:column;gap:8px}
-.board li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.board li.me{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
-.board .rk{font-family:var(--mono);font-weight:700;font-size:1.1rem;text-align:center}
-.board .pn small{display:block;color:var(--muted);font-size:.78rem}
-.board .pv{font-family:var(--mono);font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums}
-.board .pv small{color:var(--muted);font-size:.7rem;margin-left:3px}
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
-.badge{display:flex;gap:10px;align-items:center;border:1px dashed var(--line);border-radius:10px;padding:10px;opacity:.45;filter:grayscale(1)}
-.badge.on{opacity:1;filter:none;border-style:solid;border-color:var(--accent);background:var(--surface)}
-.badge span{font-size:1.8rem}.badge small{display:block;color:var(--muted);font-size:.78rem}
-.danger{color:var(--bad);border-color:var(--bad)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;max-width:90vw;z-index:99}
+.small{font-size:.82rem;color:var(--muted);max-width:68ch}
+.panel{padding:28px;margin-top:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.board{list-style:none;padding:0;margin:16px 0;display:flex;flex-direction:column;gap:10px}
+.board li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 18px}
+.board li.me{border-color:var(--violet);box-shadow:0 0 0 2px var(--violet) inset}
+.board .rk{font-weight:800;font-size:1.15rem;text-align:center}
+.board .pn small{display:block;color:var(--muted);font-size:.8rem;font-weight:500}
+.board .pv{font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums;color:var(--violet)}
+.board .pv small{color:var(--muted);font-size:.72rem;margin-left:3px;font-weight:600}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:10px}
+.badge{display:flex;gap:12px;align-items:center;border:2px dashed var(--line);border-radius:18px;padding:12px;opacity:.45;filter:grayscale(1)}
+.badge.on{opacity:1;filter:none;border-style:solid;border-color:var(--violet);background:var(--violet-soft)}
+.badge span{font-size:1.9rem}.badge small{display:block;color:var(--muted);font-size:.8rem}
+.danger{color:var(--bad)!important;border-color:var(--bad)!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;max-width:90vw;z-index:99;font-weight:600}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(20,18,59,.45);display:grid;place-items:center;padding:16px}
+.modal .card{max-width:440px;width:100%;padding:26px}
+.modal h2{display:flex;align-items:center;gap:10px}.modal h2 img{width:40px}
 </style>
 </head>
 <body>
@@ -114,28 +167,57 @@ async function home(){
     games = [{theme_id:"blockchain",title:"Quiz à niveaux",icon:"⛓",descr:"8 blocs : un cours, puis un test",url:"https://tokenforgefan.github.io/quiz-blockchain/"},
              {theme_id:"blockchain",title:"Arcade-Blockchain",icon:"🎮",descr:"Simulateurs, Vrai ou Faux, Paires",url:"https://tokenforgefan.github.io/Arcade-blockchain/"}]; }
   const live = themes.filter(t => t.status === "live"), soon = themes.filter(t => t.status !== "live");
-  let h = `<h1>La Chaîne des Quiz</h1>
-  <p class="lede">Apprends, joue, mine des blocs et grimpe dans le classement de la communauté. Les cours sont ouverts à tous ; connecte-toi avec ton e-mail pour enregistrer tes scores.</p>
-  ${ME && ME.pseudo ? "" : `<p class="note">👉 <a href="#connexion">Connecte-toi avec ton e-mail</a> pour passer les tests et entrer dans le classement. Pas de mot de passe : tu reçois un code.</p>`}`;
+  const IMG = CDQ.IMG, img = (n, c, a) => `<img src="${IMG}${n}.png" alt="${a||""}" ${c?`class="${c}"`:""} loading="lazy">`;
+  const themeImg = t => ({blockchain:"cube"})[t.id] || "etincelles", soonImg = ["plume","graphique","etincelles"];
+  let h = `<section class="hero"><div>
+    <span class="tag">${img("etincelles")} Apprendre • Jouer • Progresser</span>
+    <h1>La Chaîne des Quiz</h1>
+    <p class="lede">Apprends, joue, mine des blocs et grimpe dans le classement de la communauté.<br>Les cours sont ouverts à tous ; connecte-toi avec ton e-mail pour enregistrer tes scores.</p>
+    ${ME && ME.pseudo ? "" : `<p class="note">👉 <span><a href="#connexion">Connecte-toi avec ton e-mail</a> pour passer les tests et entrer dans le classement. Pas de mot de passe : tu reçois un code.</span></p>`}
+  </div><div class="art" aria-hidden="true"><div class="q">?</div>${img("ampoule","bulb")}<div class="tro">${img("trophee")}</div></div></section>`;
   live.forEach(t => { const s = sum[t.id];
-    h += `<section class="theme"><div class="theme-h"><span class="ic">${esc(t.icon||"")}</span><div><h2>${esc(t.title)}</h2><p>${esc(t.descr||"")}</p></div>
-      ${s ? `<span class="prog">${s.blocs_mines}/${s.blocs_total} blocs minés${s.arcade_sessions ? ` · ${s.arcade_sessions} session${s.arcade_sessions>1?"s":""} Arcade` : ""}</span>` : ""}</div>
-      <div class="games">${games.filter(g => g.theme_id === t.id).map(g =>
-        `<a class="game" href="${esc(g.url)}"><b>${esc(g.icon||"")} ${esc(g.title)}</b><span>${esc(g.descr||"")}</span><em>Jouer →</em></a>`).join("")}</div></section>`; });
-  if(soon.length) h += `<div class="soon-grid">${soon.map(t => `<div class="soon"><b>${esc(t.icon||"")} ${esc(t.title)}</b><br><span class="small">${esc(t.descr||"Bientôt")}</span></div>`).join("")}</div>`;
-  h += `<div class="top"><b>🏆 Top de la semaine</b>${top.length
-    ? `<ol>${top.map(r => `<li>${esc(r.pseudo)} · ${fmt(+r.total)} pts</li>`).join("")}</ol>`
-    : `<p class="small" style="margin:6px 0 0">Personne cette semaine pour l'instant. Sois le premier !</p>`}
-    <p style="margin:8px 0 0"><a href="#classement">Voir tout le classement →</a></p></div>
-  <p class="small" style="margin-top:28px">Sur tablette : menu du navigateur → « Ajouter à l'écran d'accueil ». Contenu pédagogique, aucun conseil en investissement.</p>`;
+    h += `<section class="card theme"><div class="theme-h">${img(themeImg(t), themeImg(t)==="cube"?"tint":"")}<div><h2>${esc(t.title)}</h2><p>${esc(t.descr||"")}</p></div>
+      ${s ? `<span class="prog">${img("cube","tint")} ${s.blocs_mines}/${s.blocs_total} blocs minés${s.arcade_sessions ? ` · ${s.arcade_sessions} session${s.arcade_sessions>1?"s":""} Arcade` : ""}</span>` : ""}</div>
+      <div class="games">${games.filter(g => g.theme_id === t.id).map(g => { const k = g.kind === "arcade" ? "arcade" : "quiz";
+        return `<div class="game ${k}"><div class="gh">${img(k==="arcade"?"manette":"graphique")}<div><b>${esc(g.title)}</b><span>${esc(g.descr||"")}</span></div></div>
+          ${img(k==="arcade"?"manette":"cube",k==="arcade"?"wm":"wm tint")}<a class="btn ${k==="arcade"?"or":""}" href="${esc(g.url)}">Jouer →</a></div>`; }).join("")}</div></section>`; });
+  if(soon.length) h += `<div class="soon-grid">${soon.map((t,k) => `<div class="soon">${img(soonImg[k%3])}<div><b>${esc(t.title)}</b><small>${esc(t.descr||"Bientôt")}…</small></div>
+    <button class="plus" data-wait="${esc(t.id)}" aria-label="Me prévenir quand ce thème sera en ligne">+</button></div>`).join("")}</div>`;
+  h += `<section class="card top">${img("trophee")}<div><h2>Top de la semaine</h2>${top.length
+    ? `<ol>${top.map((r,k) => `<li>${k+1}. ${esc(r.pseudo)} · <em>${fmt(+r.total)} pts</em></li>`).join("")}</ol>`
+    : `<p class="small" style="margin:4px 0 0">Personne cette semaine pour l'instant. Sois le premier !</p>`}</div>
+    <a class="ghost" href="#classement" style="color:var(--violet);background:var(--violet-soft);border-color:transparent">Voir tout le classement →</a></section>
+  <p class="info">${img("info")} Sur tablette : menu du navigateur → « Ajouter à l'écran d'accueil ». Contenu pédagogique, aucun conseil en investissement.</p>`;
   app.innerHTML = h;
+  app.querySelectorAll("[data-wait]").forEach(b => b.onclick = () => waitlist(b.dataset.wait));
+}
+
+// ---------- « Préviens-moi » pour un thème à venir ----------
+function waitlist(themeId){
+  const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true");
+  m.innerHTML = `<form class="card" id="wf"><h2><img src="${CDQ.IMG}cloche.png" alt="">Préviens-moi</h2>
+    <p class="small" style="font-size:.95rem;margin:10px 0 0">Laisse ton e-mail : tu recevras un message quand ce thème sera en ligne sur La Chaîne des Quiz.</p>
+    <div class="form" style="margin-top:14px"><label>Adresse e-mail<input id="wm" type="email" required autocomplete="email" placeholder="toi@exemple.fr" value="${esc(ME && ME.email || "")}"></label></div>
+    <p class="msg" id="wmsg"></p>
+    <div class="row"><button class="btn">Me prévenir</button><button type="button" class="ghost" id="wx">Annuler</button></div>
+    <p class="small" style="margin-top:14px">Ton e-mail sert uniquement à t'envoyer ce message, puis il est effacé. Il n'est jamais affiché ni partagé.</p></form>`;
+  document.body.appendChild(m);
+  const close = () => m.remove();
+  m.onclick = e => { if(e.target === m) close(); };
+  document.getElementById("wx").onclick = close;
+  addEventListener("keydown", function k(e){ if(e.key === "Escape"){ close(); removeEventListener("keydown", k); } });
+  document.getElementById("wm").focus();
+  document.getElementById("wf").onsubmit = async e => { e.preventDefault(); const msg = document.getElementById("wmsg"); msg.className = "msg"; msg.textContent = "Envoi…";
+    const {error} = await sb.rpc("join_waitlist", {p_theme: themeId, p_email: document.getElementById("wm").value.trim()});
+    if(error){ msg.textContent = /check|email/i.test(error.message) ? "Adresse e-mail invalide." : errMsg(error); return; }
+    close(); toast("C'est noté : tu seras prévenu dès que ce thème sera en ligne."); };
 }
 
 // ---------- Connexion par code e-mail ----------
 function login(email, info, retour){
   CDQ.menu("compte");
   if(ME && ME.pseudo && !email){ return retour ? (location.href = retour) : account(); }
-  app.innerHTML = `<h1>Se connecter</h1>
+  app.innerHTML = `<section class="card panel"><h1>Se connecter</h1>
   <p class="lede">Entre ton e-mail : tu reçois un code à 6 chiffres. Pas de mot de passe. Ton e-mail n'est jamais affiché : seul ton pseudo apparaît dans le classement.</p>
   ${email ? `<form id="f2" class="form"><label>Code reçu à <b>${esc(email)}</b><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" required></label>
     <button class="btn">Valider</button><button type="button" class="ghost" id="back">Changer d'e-mail</button></form>
@@ -143,7 +225,7 @@ function login(email, info, retour){
   : `<form id="f1" class="form"><label>Adresse e-mail<input id="mail" type="email" autocomplete="email" required placeholder="toi@exemple.fr"></label>
     <button class="btn">Recevoir mon code</button></form>`}
   <p class="msg" id="msg">${esc(info||"")}</p>
-  <p class="small">En créant un compte, tu acceptes que ton e-mail soit conservé pour te connecter, et que ton pseudo et tes scores soient affichés dans le classement. Aucun autre usage, aucune revente. Tu peux supprimer ton compte et toutes tes données à tout moment depuis « Mon compte ».</p>`;
+  <p class="small">En créant un compte, tu acceptes que ton e-mail soit conservé pour te connecter, et que ton pseudo et tes scores soient affichés dans le classement. Aucun autre usage, aucune revente. Tu peux supprimer ton compte et toutes tes données à tout moment depuis « Mon compte ».</p></section>`;
   const msg = document.getElementById("msg");
   const f1 = document.getElementById("f1");
   if(f1) f1.onsubmit = async e => { e.preventDefault(); const m = document.getElementById("mail").value.trim(); msg.textContent = "Envoi…";
@@ -160,8 +242,8 @@ function login(email, info, retour){
       if(retour) location.href = retour; else { location.hash = ""; route(); } }; }
 }
 function pickPseudo(retour){
-  app.innerHTML = `<h1>Choisis ton pseudo</h1><p class="lede">C'est le nom qui apparaîtra dans le classement. 3 à 20 caractères : lettres, chiffres, _ - .</p>
-  <form id="fp" class="form"><label>Pseudo<input id="ps" maxlength="20" pattern="[A-Za-z0-9_\-\.]{3,20}" required></label><button class="btn">Valider</button></form><p class="msg" id="msg"></p>`;
+  app.innerHTML = `<section class="card panel"><h1>Choisis ton pseudo</h1><p class="lede">C'est le nom qui apparaîtra dans le classement. 3 à 20 caractères : lettres, chiffres, _ - .</p>
+  <form id="fp" class="form"><label>Pseudo<input id="ps" maxlength="20" pattern="[A-Za-z0-9_\-\.]{3,20}" required></label><button class="btn">Valider</button></form><p class="msg" id="msg"></p></section>`;
   document.getElementById("ps").focus();
   document.getElementById("fp").onsubmit = async e => { e.preventDefault(); const p = document.getElementById("ps").value.trim();
     const {error} = await sb.from("profiles").insert({id:ME.id, pseudo:p});
@@ -190,7 +272,7 @@ async function board(tab, lvl){
   }catch(e){ err = errMsg(e); }
   let badges = {}; try{ const {data} = await sb.from("player_badges").select("*").in("pseudo", rows.map(r => r.p)); (data||[]).forEach(b => badges[b.pseudo] = b); }catch(e){}
   const tabs = [["general","Général"],["week","Semaine"],["level","Par bloc"],["arcade","Arcade"]];
-  let h = `<h1>🏆 Classement</h1><p class="small" style="margin-top:6px">Thème : Blockchain et actifs numériques</p>
+  let h = `<section class="card panel"><h1>🏆 Classement</h1><p class="small" style="margin-top:6px">Thème : Blockchain et actifs numériques</p>
   <div class="tabs">${tabs.map(([k,t]) => `<a class="${k===tab?"btn":"ghost"} sm" href="#classement?onglet=${k}">${t}</a>`).join("")}</div>`;
   if(tab === "level") h += `<select id="lvl" class="sel">${levels.map(l => `<option value="${l.id}" ${l.id===lvl?"selected":""}>Bloc ${l.ord} · ${esc(l.title)}</option>`).join("")}</select>`;
   h += `<p class="rule">${{general:"Somme de ton meilleur score sur chaque bloc du quiz.", week:"Remis à zéro chaque lundi à minuit (heure de Paris).", level:"Meilleur score sur ce bloc ; à égalité, le premier à l'avoir miné passe devant.", arcade:"Somme des meilleures notes /20 de chaque session de l'Arcade-Blockchain."}[tab]}</p>`;
@@ -200,6 +282,7 @@ async function board(tab, lvl){
       const ic = (b.blocs_total && b.blocs_mines >= b.blocs_total ? "🏅" : "") + (b.parfait ? "💎" : b.sans_faute ? "⭐" : "");
       return `<li class="${ME && r.p === ME.pseudo ? "me" : ""}"><span class="rk">${k<3 ? ["🥇","🥈","🥉"][k] : k+1}</span><span class="pn"><b>${esc(r.p)}</b> ${ic}<small>${esc(r.s)}</small></span><span class="pv">${r.v}<small>${unit}</small></span></li>`; }).join("")}</ol>
     <p class="small">🏅 tous les blocs minés · ⭐ un 20/20 · 💎 un bloc miné sans erreur ni question passée</p>`;
+  h += `</section>`;
   app.innerHTML = h;
   const s = document.getElementById("lvl"); if(s) s.onchange = () => location.hash = "classement?onglet=level&bloc=" + s.value;
 }
@@ -210,7 +293,7 @@ async function account(confirmDel){
   if(!ME || !ME.pseudo){ location.hash = "connexion"; return; }
   let b = {}; try{ const {data} = await sb.from("player_badges").select("*").eq("pseudo", ME.pseudo).maybeSingle(); b = data || {}; }catch(e){}
   const badge = (on, ic, t, d) => `<div class="badge ${on?"on":""}"><span>${ic}</span><div><b>${t}</b><small>${d}</small></div></div>`;
-  app.innerHTML = `<h1>👤 ${esc(ME.pseudo)}</h1><p class="rule">${esc(ME.email)} · visible par toi seul</p>
+  app.innerHTML = `<section class="card panel"><h1>👤 ${esc(ME.pseudo)}</h1><p class="rule">${esc(ME.email)} · visible par toi seul</p>
   <h2 style="margin-top:24px">Badges</h2><div class="badges">
     ${badge(b.blocs_mines>0,"⛏","Premier bloc","Miner un bloc")}
     ${badge(b.blocs_mines>=4,"⛓","Mi-chaîne","Miner 4 blocs")}
@@ -221,7 +304,7 @@ async function account(confirmDel){
   </div><p class="rule">${b.parties||0} partie${b.parties>1?"s":""} jouée${b.parties>1?"s":""} · ${b.blocs_mines||0}/${b.blocs_total||8} blocs minés</p>
   <div class="row" style="margin-top:24px"><button class="ghost" id="out">Se déconnecter</button>
   ${confirmDel ? `<span class="row">Supprimer définitivement ton compte, ton pseudo et tous tes scores ? <button class="ghost danger" id="del2">Oui, tout supprimer</button><button class="ghost" id="no">Annuler</button></span>` : `<button class="ghost danger" id="del">Supprimer mon compte</button>`}</div>
-  <p class="small" style="margin-top:24px">Données conservées : ton e-mail (pour te connecter), ton pseudo et tes scores (affichés dans le classement). Elles servent uniquement au jeu, ne sont ni revendues ni partagées, et sont hébergées en Europe. « Supprimer mon compte » efface tout immédiatement.</p>`;
+  <p class="small" style="margin-top:24px">Données conservées : ton e-mail (pour te connecter), ton pseudo et tes scores (affichés dans le classement). Elles servent uniquement au jeu, ne sont ni revendues ni partagées, et sont hébergées en Europe. « Supprimer mon compte » efface tout immédiatement.</p></section>`;
   document.getElementById("out").onclick = async () => { await sb.auth.signOut(); ME = null; await CDQ.me(true); location.hash = ""; route(); };
   const d = document.getElementById("del"); if(d) d.onclick = () => account(true);
   const no = document.getElementById("no"); if(no) no.onclick = () => account(false);
