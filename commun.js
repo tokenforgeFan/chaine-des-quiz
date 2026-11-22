@@ -7,7 +7,9 @@
   const HUB = "https://tokenforgefan.github.io/chaine-des-quiz/";
   const GAMES_FALLBACK = [
     {id:"quiz-blockchain", kind:"quiz", title:"Quiz à niveaux", icon:"⛓", url:"https://tokenforgefan.github.io/quiz-blockchain/", theme:"Blockchain et actifs numériques"},
-    {id:"arcade-blockchain", kind:"arcade", title:"Arcade-Blockchain", icon:"🎮", url:"https://tokenforgefan.github.io/Arcade-blockchain/", theme:"Blockchain et actifs numériques"}
+    {id:"arcade-blockchain", kind:"arcade", title:"Arcade-Blockchain", icon:"🎮", url:"https://tokenforgefan.github.io/Arcade-blockchain/", theme:"Blockchain et actifs numériques"},
+    {id:"quiz-ia", kind:"quiz", title:"Quiz à niveaux · IA", icon:"🧠", url:"https://tokenforgefan.github.io/quiz-blockchain/ia.html", theme:"Intelligence artificielle"},
+    {id:"arcade-ia", kind:"arcade", title:"Arcade-IA", icon:"🎮", url:"https://tokenforgefan.github.io/Arcade-blockchain/ia.html", theme:"Intelligence artificielle"}
   ];
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY,
     {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true}}) : null;

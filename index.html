@@ -168,7 +168,7 @@ async function home(){
              {theme_id:"blockchain",title:"Arcade-Blockchain",icon:"🎮",descr:"Simulateurs, Vrai ou Faux, Paires",url:"https://tokenforgefan.github.io/Arcade-blockchain/"}]; }
   const live = themes.filter(t => t.status === "live"), soon = themes.filter(t => t.status !== "live");
   const IMG = CDQ.IMG, img = (n, c, a) => `<img src="${IMG}${n}.png" alt="${a||""}" ${c?`class="${c}"`:""} loading="lazy">`;
-  const themeImg = t => ({blockchain:"cube"})[t.id] || "etincelles", soonImg = ["plume","graphique","etincelles"];
+  const themeImg = t => ({blockchain:"cube", ia:"cerveau"})[t.id] || "etincelles", soonImg = ["plume","graphique","etincelles"];
   let h = `<section class="hero"><div>
     <span class="tag">${img("etincelles")} Apprendre • Jouer • Progresser</span>
     <h1>La Chaîne des Quiz</h1>
@@ -257,7 +257,7 @@ const LEVEL_NAMES = {};
 async function board(tab, lvl){
   CDQ.menu("classement");
   app.innerHTML = `<p class="rule">Chargement du classement…</p>`;
-  if(!Object.keys(LEVEL_NAMES).length){ try{ const {data} = await sb.from("levels").select("id,ord,title").order("ord"); (data||[]).forEach(l => LEVEL_NAMES[l.id] = l); }catch(e){} }
+  if(!Object.keys(LEVEL_NAMES).length){ try{ const {data} = await sb.from("levels").select("id,ord,title,theme_id").order("ord"); (data||[]).forEach(l => LEVEL_NAMES[l.id] = l); }catch(e){} }
   const levels = Object.values(LEVEL_NAMES).sort((a,b) => a.ord-b.ord);
   let rows = [], err = "", unit = "";
   try{
@@ -272,10 +272,10 @@ async function board(tab, lvl){
   }catch(e){ err = errMsg(e); }
   let badges = {}; try{ const {data} = await sb.from("player_badges").select("*").in("pseudo", rows.map(r => r.p)); (data||[]).forEach(b => badges[b.pseudo] = b); }catch(e){}
   const tabs = [["general","Général"],["week","Semaine"],["level","Par bloc"],["arcade","Arcade"]];
-  let h = `<section class="card panel"><h1>🏆 Classement</h1><p class="small" style="margin-top:6px">Thème : Blockchain et actifs numériques</p>
+  let h = `<section class="card panel"><h1>🏆 Classement</h1><p class="small" style="margin-top:6px">Tous thèmes confondus : Blockchain et Intelligence artificielle</p>
   <div class="tabs">${tabs.map(([k,t]) => `<a class="${k===tab?"btn":"ghost"} sm" href="#classement?onglet=${k}">${t}</a>`).join("")}</div>`;
-  if(tab === "level") h += `<select id="lvl" class="sel">${levels.map(l => `<option value="${l.id}" ${l.id===lvl?"selected":""}>Bloc ${l.ord} · ${esc(l.title)}</option>`).join("")}</select>`;
-  h += `<p class="rule">${{general:"Somme de ton meilleur score sur chaque bloc du quiz.", week:"Remis à zéro chaque lundi à minuit (heure de Paris).", level:"Meilleur score sur ce bloc ; à égalité, le premier à l'avoir miné passe devant.", arcade:"Somme des meilleures notes /20 de chaque session de l'Arcade-Blockchain."}[tab]}</p>`;
+  if(tab === "level") h += `<select id="lvl" class="sel">${levels.map(l => `<option value="${l.id}" ${l.id===lvl?"selected":""}>${l.theme_id==="ia"?"IA · ":""}Bloc ${levels.filter(x=>x.theme_id===l.theme_id&&x.ord<=l.ord).length} · ${esc(l.title)}</option>`).join("")}</select>`;
+  h += `<p class="rule">${{general:"Somme de ton meilleur score sur chaque bloc du quiz.", week:"Remis à zéro chaque lundi à minuit (heure de Paris).", level:"Meilleur score sur ce bloc ; à égalité, le premier à l'avoir miné passe devant.", arcade:"Somme des meilleures notes /20 de chaque session des Arcades (Blockchain et IA)."}[tab]}</p>`;
   if(err) h += `<p class="msg">${esc(err)}</p>`;
   else if(!rows.length) h += `<p class="note">Personne ici pour l'instant. Sois le premier !</p>`;
   else h += `<ol class="board">${rows.map((r,k) => { const b = badges[r.p] || {};
