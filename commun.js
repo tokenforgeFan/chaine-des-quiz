@@ -11,8 +11,20 @@
     {id:"quiz-ia", kind:"quiz", title:"Quiz à niveaux · IA", icon:"🧠", url:"https://tokenforgefan.github.io/quiz-blockchain/ia.html", theme:"Intelligence artificielle"},
     {id:"arcade-ia", kind:"arcade", title:"Arcade-IA", icon:"🎮", url:"https://tokenforgefan.github.io/Arcade-blockchain/ia.html", theme:"Intelligence artificielle"}
   ];
+  // Délai maximum pour chaque appel à Supabase : si la base ne répond pas (projet en pause, réseau lent),
+  // l'appel échoue au bout de 6 s et les pages affichent leur version de secours au lieu de rester bloquées.
+  const TIMEOUT_MS = 6000;
+  let sbDown = false;
+  function timedFetch(url, opts = {}){
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+    if(opts.signal) opts.signal.addEventListener("abort", () => ctl.abort());
+    return fetch(url, {...opts, signal: ctl.signal})
+      .then(r => { sbDown = false; return r; }, e => { sbDown = true; throw e; })
+      .finally(() => clearTimeout(t));
+  }
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY,
-    {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true}}) : null;
+    {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true},
+     global:{fetch: timedFetch}}) : null;
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
   let mePromise = null;
@@ -112,5 +124,5 @@
     if(sb){ const [u, list] = await Promise.all([me(), games()]); draw(u, list); }
   }
 
-  window.CDQ = { sb, me, menu, games, esc, HUB, IMG, loginUrl };
+  window.CDQ = { sb, isDown: () => sbDown, me, menu, games, esc, HUB, IMG, loginUrl };
 })();

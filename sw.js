@@ -1,5 +1,5 @@
 // Change VERSION à chaque mise à jour pour forcer le rafraîchissement.
-const VERSION = "chaine-v3";
+const VERSION = "chaine-v4";
 const FILES = ["./", "index.html", "commun.js", "manifest.json", "icon-192.png", "icon-512.png", "img/cerveau.png", "img/ampoule.png", "img/trophee.png", "img/manette.png", "img/cube.png", "img/graphique.png", "img/etincelles.png", "img/plume.png", "img/info.png", "img/cloche.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

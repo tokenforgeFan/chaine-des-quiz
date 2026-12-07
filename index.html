@@ -165,7 +165,8 @@ async function home(){
   }catch(e){}
   if(!themes.length){ themes = [{id:"blockchain",title:"Blockchain et actifs numériques",icon:"⛓",status:"live",descr:""}];
     games = [{theme_id:"blockchain",title:"Quiz à niveaux",icon:"⛓",descr:"8 blocs : un cours, puis un test",url:"https://tokenforgefan.github.io/quiz-blockchain/"},
-             {theme_id:"blockchain",title:"Arcade-Blockchain",icon:"🎮",descr:"Simulateurs, Vrai ou Faux, Paires",url:"https://tokenforgefan.github.io/Arcade-blockchain/"}]; }
+             {theme_id:"blockchain",kind:"arcade",title:"Arcade-Blockchain",icon:"🎮",descr:"Simulateurs, Vrai ou Faux, Paires",url:"https://tokenforgefan.github.io/Arcade-blockchain/"}]; }
+  const offline = CDQ.isDown();
   const live = themes.filter(t => t.status === "live"), soon = themes.filter(t => t.status !== "live");
   const IMG = CDQ.IMG, img = (n, c, a) => `<img src="${IMG}${n}.png" alt="${a||""}" ${c?`class="${c}"`:""} loading="lazy">`;
   const themeImg = t => ({blockchain:"cube", ia:"cerveau"})[t.id] || "etincelles", soonImg = ["plume","graphique","etincelles"];
@@ -175,6 +176,7 @@ async function home(){
     <p class="lede">Apprends, joue, mine des blocs et grimpe dans le classement de la communauté.<br>Les cours sont ouverts à tous ; connecte-toi avec ton e-mail pour enregistrer tes scores.</p>
     ${ME && ME.pseudo ? "" : `<p class="note">👉 <span><a href="#connexion">Connecte-toi avec ton e-mail</a> pour passer les tests et entrer dans le classement. Pas de mot de passe : tu reçois un code.</span></p>`}
   </div><div class="art" aria-hidden="true"><div class="q">?</div>${img("ampoule","bulb")}<div class="tro">${img("trophee")}</div></div></section>`;
+  if(offline) h += `<p class="msg">⚠️ Le classement et les scores sont momentanément indisponibles (le serveur ne répond pas). Les jeux restent jouables ci-dessous ; réessaie un peu plus tard.</p>`;
   live.forEach(t => { const s = sum[t.id];
     h += `<section class="card theme"><div class="theme-h">${img(themeImg(t), themeImg(t)==="cube"?"tint":"")}<div><h2>${esc(t.title)}</h2><p>${esc(t.descr||"")}</p></div>
       ${s ? `<span class="prog">${img("cube","tint")} ${s.blocs_mines}/${s.blocs_total} blocs minés${s.arcade_sessions ? ` · ${s.arcade_sessions} session${s.arcade_sessions>1?"s":""} Arcade` : ""}</span>` : ""}</div>
