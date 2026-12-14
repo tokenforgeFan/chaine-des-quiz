@@ -13,14 +13,19 @@
   ];
   // Délai maximum pour chaque appel à Supabase : si la base ne répond pas (projet en pause, réseau lent),
   // l'appel échoue au bout de 6 s et les pages affichent leur version de secours au lieu de rester bloquées.
-  const TIMEOUT_MS = 6000;
+  // 15 s par essai, et un 2e essai automatique : une base qui se réveille met souvent 10 à 20 s à répondre.
+  const TIMEOUT_MS = 15000;
   let sbDown = false;
-  function timedFetch(url, opts = {}){
+  function oneFetch(url, opts){
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), TIMEOUT_MS);
     if(opts.signal) opts.signal.addEventListener("abort", () => ctl.abort());
-    return fetch(url, {...opts, signal: ctl.signal})
-      .then(r => { sbDown = false; return r; }, e => { sbDown = true; throw e; })
-      .finally(() => clearTimeout(t));
+    return fetch(url, {...opts, signal: ctl.signal}).finally(() => clearTimeout(t));
+  }
+  function timedFetch(url, opts = {}){
+    return oneFetch(url, opts)
+      .catch(e => { if(opts.signal && opts.signal.aborted) throw e;
+                    return new Promise(r => setTimeout(r, 1500)).then(() => oneFetch(url, opts)); })
+      .then(r => { sbDown = false; return r; }, e => { sbDown = true; throw e; });
   }
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY,
     {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true},
